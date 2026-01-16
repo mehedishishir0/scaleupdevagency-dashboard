@@ -128,7 +128,6 @@ export default function ProjectsPage() {
 
     const projects: Project[] = data?.data || []
     const pagination = data?.pagination
-    console.log(pagination)
 
     function getProfileColor(profileId: string) {
         // Use hash to pick a color consistently
@@ -208,7 +207,7 @@ export default function ProjectsPage() {
                         <TableRow className="bg-muted/50">
                             <TableHead className="py-4 px-6">Client Name</TableHead>
                             <TableHead className="py-4">Profile</TableHead>
-                            <TableHead className="py-4">Order ID</TableHead>
+                            {/* <TableHead className="py-4">Order ID</TableHead> */}
                             <TableHead className="py-4 pr-10">Type</TableHead>
                             <TableHead className="py-4">Figma Link</TableHead>
                             <TableHead className="py-4">Website Link</TableHead>
@@ -241,7 +240,7 @@ export default function ProjectsPage() {
                                     <TableCell className={`py-5  ${getProfileColor(project.profile._id)} font-medium`}>
                                         {project.profile.name}
                                     </TableCell>
-                                    <TableCell className="py-5">{project?.orderId}</TableCell>
+                                    {/* <TableCell className="py-5">{project?.orderId}</TableCell> */}
                                     <TableCell className="py-5 pr-5">{project?.type}</TableCell>
                                     {[project?.figmaLink, project?.websiteLink, project?.adminLink].map((link, i) => (
                                         <TableCell key={i} className="py-5">
